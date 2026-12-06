@@ -117,7 +117,7 @@ app.post('/api/upload', requireLogin, upload.single('file'), async (req, res) =>
     }
     let text = '';
     if (req.file.mimetype === 'application/pdf') {
-      const parsed = await pdfParse(req.file.buffer); // PDF -> text
+      const parsed = await pdfParse(new Uint8Array(req.file.buffer)); // Uint8Array avoids Buffer-pool bug on PDFs < 64 KB
       text = parsed.text;
     } else {
       text = req.file.buffer.toString('utf-8'); // .txt / .md -> text
